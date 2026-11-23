@@ -627,7 +627,8 @@ namespace bhVk
 			depthStencilAttachmentInfo.clearValue.depthStencil.depth = 1.0f;
       depthStencilAttachmentInfo.clearValue.depthStencil.stencil = 0;
 		}
-
+    
+    VkRenderingInfo renderInfo{ VK_STRUCTURE_TYPE_RENDERING_INFO };
 		{
 			renderInfo.renderArea.offset = {};
 			//renderInfo.renderArea.extent.width = ww;
@@ -762,11 +763,6 @@ namespace bhVk
         //pipelineRenderingCI.depthAttachmentFormat = ;
         //pipelineRenderingCI.stencilAttachmentFormat = ;
       }
-      
-			ImGui_ImplVulkan_PipelineInfo pipelineInfoMain = {};
-      {
-        pipelineInfoMain.PipelineRenderingCreateInfo = pipelineRenderingCI;
-      }
 
 			ImGui_ImplVulkan_InitInfo vii = {};
 			{
@@ -780,7 +776,7 @@ namespace bhVk
 				vii.DescriptorPoolSize = IMGUI_IMPL_VULKAN_MINIMUM_SAMPLED_IMAGE_POOL_SIZE;
 				vii.MinImageCount = BH_NUM_FRAMES_IN_FLIGHT;
 				vii.ImageCount = BH_NUM_FRAMES_IN_FLIGHT;
-				vii.PipelineInfoMain = pipelineInfoMain;
+				vii.PipelineInfoMain.PipelineRenderingCreateInfo = pipelineRenderingCI;
 				vii.UseDynamicRendering = true; //See also pipelineInfoMain
 
 				//TODO: More optional fields to set up
@@ -804,6 +800,8 @@ namespace bhVk
 
 	void RenderDevice::BeginImGuiFrame()
 	{
+    ImGui::PushStyleColor(ImGuiCol_WindowBg, ImVec4( 0.0f, 0.0f, 0.0f, 1.0f));
+    
     ImGui_ImplVulkan_NewFrame();
     ImGui_ImplSDL3_NewFrame();
     ImGui::NewFrame();
@@ -817,6 +815,8 @@ namespace bhVk
 	{
 		ImGui::Render();
 		ImGui_ImplVulkan_RenderDrawData(ImGui::GetDrawData(), cmdBuffers[frameIdx]);
+    
+    ImGui::PopStyleColor();
 	}
   
   void RenderDevice::ProcessImGuiEvent(SDL_Event* evt)

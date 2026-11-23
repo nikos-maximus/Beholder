@@ -6,7 +6,7 @@
 struct bhConfig
 {
 	////////////////////////////////////////
-	struct WindowSettings
+	struct Window
 	{
 		Uint32 display_index { SDL_MAX_UINT32 };
 		Uint16 w { 1280 }, h { 768 }, refresh_rate { 60 };
@@ -17,33 +17,41 @@ struct bhConfig
 	};
 
 	////////////////////////////////////////
-	struct RenderSettings
+	struct Render
 	{
+    enum class Api
+    {
+      UNDEFINED,
+      SDL3,
+      VULKAN
+    };
+    
 		Uint8 color_depth { 32 }; // Accept only 32-bit color configurations
 		Uint8 depth_bits { 24 };
 		Uint8 stencil_bits { 8 };
 		Uint8 aa_samples { 0 };
 		Uint8 anisotropy_level { 0 }; // Anisotropy value = (1 << anisotropy_level) > 1 ? (1 << anisotropy_level) : 0, as a value of 1 is meaningless
 		bool gen_mipmaps { true };
+    Api api { Api::UNDEFINED };
 	};
 
 	////////////////////////////////////////
-	struct AudioSettings
+	struct Audio
 	{
 		float master_gain { 1.0f };
 	};
 
 	////////////////////////////////////////
-	struct InputSettings
+	struct Input
 	{
 		float mouse_sensitivity { 1.0f };
 	};
 
 	////////////////////////////////////////
-	WindowSettings window;
-	RenderSettings render;
-	AudioSettings audio;
-	InputSettings input;
+	Window window;
+	Render render;
+	Audio audio;
+	Input input;
 
 	static size_t Load(const char* path, bhConfig& cfg);
 	static size_t Save(const char* path, const bhConfig& cfg);

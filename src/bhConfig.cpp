@@ -1,5 +1,7 @@
 #include <stdio.h>
 #include <SDL3/SDL_video.h>
+#include <SDL3/SDL_log.h>
+#include <SDL3/SDL_assert.h>
 #include "bhConfig.hpp"
 
 size_t bhConfig::Load(const char* path, bhConfig& cfg)
@@ -30,6 +32,13 @@ size_t bhConfig::Save(const char* path, const bhConfig& cfg)
 
 SDL_PropertiesID bhConfig::CreateProperties(const bhConfig& config)
 {
+  if (config.render.api == bhConfig::Render::Api::UNDEFINED)
+  {
+    SDL_assert(false);
+    SDL_LogError(SDL_LOG_CATEGORY_RENDER, "No rendering api specified");
+    return 0;
+  }
+  
   SDL_PropertiesID props = SDL_CreateProperties();
   if (props)
   {

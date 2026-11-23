@@ -10,6 +10,7 @@
 #include "bhConfig.hpp"
 #include "bhPlatform.hpp"
 #include "bhAppState.hpp"
+#include "bhWorldViewSDL3.hpp"
 
 ////////////////////////////////////////////////////////////////////////////////
 class bhApp2DState : public bhAppState
@@ -27,7 +28,9 @@ SDL_AppResult SDL_AppInit(void** appState, int argc, char* argv[])
   }
 
   bhConfig cfg;
-  //bhConfig::Load()
+  cfg.render.api = bhConfig::Render::Api::VULKAN;
+  //bhConfig::Load();
+  
   SDL_PropertiesID props = bhConfig::CreateProperties(cfg);
   SDL_Window* window = SDL_CreateWindowWithProperties(props);
   
@@ -52,6 +55,8 @@ SDL_AppResult SDL_AppInit(void** appState, int argc, char* argv[])
         state->SetImguiReady(true);
         state->SetImguiVisible(true);
       }
+      
+      bhWorldViewSDL3::Init(); //TODO: Error check
       
       SDL_ShowWindow(window); //TODO: Error check
       
@@ -94,6 +99,8 @@ SDL_AppResult SDL_AppIterate(void* appState)
     static bool showdemo = true;
     ImGui::ShowDemoWindow(&showdemo);
     
+    bhWorldViewSDL3::Draw(state->window);
+    
     ImGui::Render();
     ImGui_ImplSDLRenderer3_RenderDrawData(ImGui::GetDrawData(), state->renderer);
     SDL_RenderPresent(state->renderer);
@@ -105,6 +112,8 @@ SDL_AppResult SDL_AppIterate(void* appState)
 void SDL_AppQuit(void *appState, SDL_AppResult result)
 {
   bhApp2DState* state = static_cast<bhApp2DState*>(appState);
+  
+  bhWorldViewSDL3::Destroy();
 
   if (state->IsImguiReady())
   {

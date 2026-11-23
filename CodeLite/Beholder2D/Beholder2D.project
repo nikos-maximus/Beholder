@@ -1,11 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CodeLite_Project Name="Beholder2D" Version="11000" InternalType="Console">
   <VirtualDirectory Name="include">
+    <File Name="../../include/bhConfig.hpp"/>
+    <File Name="../../include/bhWorldViewSDL3.hpp"/>
     <File Name="../../include/bhAppState.hpp"/>
   </VirtualDirectory>
   <Description/>
   <Dependencies/>
   <VirtualDirectory Name="src">
+    <File Name="../../src/bhWorldViewSDL3.cpp"/>
     <VirtualDirectory Name="thirdparty">
       <File Name="../../../../lib/imgui/backends/imgui_impl_sdlrenderer3.cpp"/>
       <File Name="../../../../lib/imgui/backends/imgui_impl_sdl3.cpp"/>

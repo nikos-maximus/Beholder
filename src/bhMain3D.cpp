@@ -36,7 +36,9 @@ SDL_AppResult SDL_AppInit(void** appState, int argc, char* argv[])
     if (bhVk::CreateInstance())
     {
       bhConfig cfg;
-      //bhConfig::Load()
+      cfg.render.api = bhConfig::Render::Api::VULKAN;
+      //bhConfig::Load();
+
       SDL_PropertiesID props = bhConfig::CreateProperties(cfg);
       SDL_Window* window = SDL_CreateWindowWithProperties(props);
       if (window)
