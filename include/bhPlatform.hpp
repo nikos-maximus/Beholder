@@ -12,18 +12,18 @@ namespace bhPlatform
 
   enum class ResourceType
   {
-    RT_IMAGE,
-    //RT_SHADER_SRC,
-    RT_SHADER,
-    //RT_PIPELINE,
-    //RT_MATERIAL,
-    RT_MESH,
-    //RT_CHARACTER,
-    //RT_SOUND,
-    RT_MAP,
-    //RT_FONT,
+    IMAGE,
+    //SHADER_SRC,
+    SHADER,
+    //PIPELINE,
+    //MATERIAL,
+    MESH,
+    //CHARACTER,
+    //SOUND,
+    MAP,
+    //FONT,
 
-    RT_NUM_RESOURCE_TYPES
+    NUM_RESOURCE_TYPES
   };
 
   bool Init();
@@ -33,6 +33,7 @@ namespace bhPlatform
   const char* GetExecutableDir();
   const char* CreateConfigFilePath(const char* configName);
   bool SetDataDir(const char* path);
+  bool SetDefaultDataDir();
   const char* GetDataDir();
 
   const char* GetResourceDir(ResourceType rt);

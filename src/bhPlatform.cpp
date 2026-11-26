@@ -9,11 +9,11 @@
 namespace bhPlatform
 {
   static char* g_dataDir = nullptr;
-  static char* g_resourceDirs[static_cast<uint8_t>(ResourceType::RT_NUM_RESOURCE_TYPES)] = {};
+  static char* g_resourceDirs[static_cast<uint8_t>(ResourceType::NUM_RESOURCE_TYPES)] = {};
 
   void Destroy()
   {
-    constexpr uint8_t INT_NUM_RT = static_cast<uint8_t>(ResourceType::RT_NUM_RESOURCE_TYPES);
+    constexpr uint8_t INT_NUM_RT = static_cast<uint8_t>(ResourceType::NUM_RESOURCE_TYPES);
     for (uint8_t intRT = 0; intRT < INT_NUM_RT; ++intRT)
     {
       if (g_resourceDirs[intRT])
@@ -34,7 +34,7 @@ namespace bhPlatform
   const char* GetResourceTypeStr(ResourceType rt)
   {
     uint8_t intRT = static_cast<uint8_t>(rt);
-    constexpr uint8_t INT_NUM_RT = static_cast<uint8_t>(ResourceType::RT_NUM_RESOURCE_TYPES);
+    constexpr uint8_t INT_NUM_RT = static_cast<uint8_t>(ResourceType::NUM_RESOURCE_TYPES);
     static const char* rtStrings[INT_NUM_RT] =
     {
         "Images",
@@ -87,6 +87,16 @@ namespace bhPlatform
     delete[] newDataDir;
     return false;
   }
+  
+  bool SetDefaultDataDir()
+  {
+    size_t len = strlen(GetExecutableDir() + strlen("Data") + 1);
+    char* newDataDir = new char[len];
+    snprintf(newDataDir, len, "%s%s%s", GetExecutableDir(), BH_DIR_SEPARATOR, "Data");
+    bool result = SetDataDir(newDataDir);
+    delete[] newDataDir;
+    return result;
+  }
 
   const char* GetDataDir()
   {
@@ -102,7 +112,7 @@ namespace bhPlatform
   const char* GetResourceDir(ResourceType rt)
   {
     uint8_t intRT = static_cast<uint8_t>(rt);
-    constexpr uint8_t INT_NUM_RT = static_cast<uint8_t>(ResourceType::RT_NUM_RESOURCE_TYPES);
+    constexpr uint8_t INT_NUM_RT = static_cast<uint8_t>(ResourceType::NUM_RESOURCE_TYPES);
 
     if (intRT < INT_NUM_RT)
     {

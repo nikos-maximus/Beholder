@@ -30,6 +30,10 @@ SDL_AppResult SDL_AppInit(void** appState, int argc, char* argv[])
   {
     bhPlatform::SetDataDir(argv[1]);
   }
+  else
+  {
+    bhPlatform::SetDefaultDataDir();
+  }
   
   if (SDL_Init(SDL_INIT_VIDEO))
   {

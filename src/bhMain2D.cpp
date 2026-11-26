@@ -26,6 +26,10 @@ SDL_AppResult SDL_AppInit(void** appState, int argc, char* argv[])
   {
     bhPlatform::SetDataDir(argv[1]);
   }
+  else
+  {
+    bhPlatform::SetDefaultDataDir();
+  }
 
   bhConfig cfg;
   cfg.render.api = bhConfig::Render::Api::VULKAN;
@@ -39,15 +43,14 @@ SDL_AppResult SDL_AppInit(void** appState, int argc, char* argv[])
     SDL_Renderer* renderer = SDL_CreateRenderer(window, nullptr);
     if (renderer)
     {
-      SDL_SetRenderVSync(renderer, 1);
-      SDL_SetRenderDrawColor(renderer, 255, 0, 255, SDL_ALPHA_OPAQUE);
-    
       bhApp2DState* state(new bhApp2DState());
       state->props = props;
       state->window = window;
       state->renderer = renderer;
       *appState = state;
-      
+
+      SDL_SetRenderVSync(renderer, 1);
+
       IMGUI_CHECKVERSION();
       ImGui::CreateContext();
       if (ImGui_ImplSDL3_InitForSDLRenderer(window, renderer) && ImGui_ImplSDLRenderer3_Init(renderer))
@@ -56,10 +59,9 @@ SDL_AppResult SDL_AppInit(void** appState, int argc, char* argv[])
         state->SetImguiVisible(true);
       }
       
-      bhWorldViewSDL3::Init(); //TODO: Error check
+      bhWorldViewSDL3::Init(renderer); //TODO: Error check
       
       SDL_ShowWindow(window); //TODO: Error check
-      
       return SDL_APP_CONTINUE;
     }
   }
@@ -91,18 +93,20 @@ SDL_AppResult SDL_AppIterate(void* appState)
   
   if (state->IsImguiVisible())
   {
+    SDL_SetRenderDrawColor(state->renderer, 255, 0, 255, SDL_ALPHA_OPAQUE); //DEBUG
     SDL_RenderClear(state->renderer); //TODO: Error check?
+    bhWorldViewSDL3::Draw(state->renderer);
+    
     ImGui_ImplSDLRenderer3_NewFrame();
     ImGui_ImplSDL3_NewFrame();
     ImGui::NewFrame();
     
     static bool showdemo = true;
     ImGui::ShowDemoWindow(&showdemo);
-    
-    bhWorldViewSDL3::Draw(state->window);
-    
+
     ImGui::Render();
     ImGui_ImplSDLRenderer3_RenderDrawData(ImGui::GetDrawData(), state->renderer);
+
     SDL_RenderPresent(state->renderer);
   }
   

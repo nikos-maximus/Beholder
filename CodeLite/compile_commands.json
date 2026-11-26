@@ -7,6 +7,14 @@
 		"directory":	"/home/nicholas/Projects/Beholder/CodeLite/Beholder2D",
 		"command":	"/bin/clang++ -c /home/nicholas/lib/imgui/imgui_draw.cpp -o /home/nicholas/lib/imgui/imgui_draw.cpp.o -target x86_64-pc-linux-gnu -I/include/c++/13 -I/include/x86_64-linux-gnu/c++/13 -I/include/c++/13/backward -I/usr/lib/llvm-18/lib/clang/18/include -I/usr/local/include -I/usr/include/x86_64-linux-gnu -I/usr/include -I. -I/home/nicholas/lib/SDL/include -I/home/nicholas/lib/imgui -I../../include  -gdwarf-2  -fstandalone-debug  -O0  -Wall"
 	}, {
+		"file":	"/home/nicholas/Projects/Beholder/include/bhPlatform.hpp",
+		"directory":	"/home/nicholas/Projects/Beholder/CodeLite/Beholder2D",
+		"command":	"/bin/clang++ -c /home/nicholas/Projects/Beholder/include/bhPlatform.hpp -o /home/nicholas/Projects/Beholder/include/bhPlatform.hpp.o -target x86_64-pc-linux-gnu -I/include/c++/13 -I/include/x86_64-linux-gnu/c++/13 -I/include/c++/13/backward -I/usr/lib/llvm-18/lib/clang/18/include -I/usr/local/include -I/usr/include/x86_64-linux-gnu -I/usr/include -I. -I/home/nicholas/lib/SDL/include -I/home/nicholas/lib/imgui -I../../include  -gdwarf-2  -fstandalone-debug  -O0  -Wall"
+	}, {
+		"file":	"/home/nicholas/Projects/Beholder/src/bhConfig.cpp",
+		"directory":	"/home/nicholas/Projects/Beholder/CodeLite/Beholder2D",
+		"command":	"/bin/clang++ -c /home/nicholas/Projects/Beholder/src/bhConfig.cpp -o /home/nicholas/Projects/Beholder/src/bhConfig.cpp.o -target x86_64-pc-linux-gnu -I/include/c++/13 -I/include/x86_64-linux-gnu/c++/13 -I/include/c++/13/backward -I/usr/lib/llvm-18/lib/clang/18/include -I/usr/local/include -I/usr/include/x86_64-linux-gnu -I/usr/include -I. -I/home/nicholas/lib/SDL/include -I/home/nicholas/lib/imgui -I../../include  -gdwarf-2  -fstandalone-debug  -O0  -Wall"
+	}, {
 		"file":	"/home/nicholas/Projects/Beholder/include/bhConfig.hpp",
 		"directory":	"/home/nicholas/Projects/Beholder/CodeLite/Beholder2D",
 		"command":	"/bin/clang++ -c /home/nicholas/Projects/Beholder/include/bhConfig.hpp -o /home/nicholas/Projects/Beholder/include/bhConfig.hpp.o -target x86_64-pc-linux-gnu -I/include/c++/13 -I/include/x86_64-linux-gnu/c++/13 -I/include/c++/13/backward -I/usr/lib/llvm-18/lib/clang/18/include -I/usr/local/include -I/usr/include/x86_64-linux-gnu -I/usr/include -I. -I/home/nicholas/lib/SDL/include -I/home/nicholas/lib/imgui -I../../include  -gdwarf-2  -fstandalone-debug  -O0  -Wall"
@@ -35,6 +43,14 @@
 		"directory":	"/home/nicholas/Projects/Beholder/CodeLite/Beholder2D",
 		"command":	"/bin/clang++ -c /home/nicholas/Projects/Beholder/src/bhLog.cpp -o /home/nicholas/Projects/Beholder/src/bhLog.cpp.o -target x86_64-pc-linux-gnu -I/include/c++/13 -I/include/x86_64-linux-gnu/c++/13 -I/include/c++/13/backward -I/usr/lib/llvm-18/lib/clang/18/include -I/usr/local/include -I/usr/include/x86_64-linux-gnu -I/usr/include -I. -I/home/nicholas/lib/SDL/include -I/home/nicholas/lib/imgui -I../../include  -gdwarf-2  -fstandalone-debug  -O0  -Wall"
 	}, {
+		"file":	"/home/nicholas/lib/imgui/imgui_tables.cpp",
+		"directory":	"/home/nicholas/Projects/Beholder/CodeLite/Beholder2D",
+		"command":	"/bin/clang++ -c /home/nicholas/lib/imgui/imgui_tables.cpp -o /home/nicholas/lib/imgui/imgui_tables.cpp.o -target x86_64-pc-linux-gnu -I/include/c++/13 -I/include/x86_64-linux-gnu/c++/13 -I/include/c++/13/backward -I/usr/lib/llvm-18/lib/clang/18/include -I/usr/local/include -I/usr/include/x86_64-linux-gnu -I/usr/include -I. -I/home/nicholas/lib/SDL/include -I/home/nicholas/lib/imgui -I../../include  -gdwarf-2  -fstandalone-debug  -O0  -Wall"
+	}, {
+		"file":	"/home/nicholas/Projects/Beholder/src/bhUtil.cpp",
+		"directory":	"/home/nicholas/Projects/Beholder/CodeLite/Beholder2D",
+		"command":	"/bin/clang++ -c /home/nicholas/Projects/Beholder/src/bhUtil.cpp -o /home/nicholas/Projects/Beholder/src/bhUtil.cpp.o -target x86_64-pc-linux-gnu -I/include/c++/13 -I/include/x86_64-linux-gnu/c++/13 -I/include/c++/13/backward -I/usr/lib/llvm-18/lib/clang/18/include -I/usr/local/include -I/usr/include/x86_64-linux-gnu -I/usr/include -I. -I/home/nicholas/lib/SDL/include -I/home/nicholas/lib/imgui -I../../include  -gdwarf-2  -fstandalone-debug  -O0  -Wall"
+	}, {
 		"file":	"/home/nicholas/Projects/Beholder/src/bhMain2D.cpp",
 		"directory":	"/home/nicholas/Projects/Beholder/CodeLite/Beholder2D",
 		"command":	"/bin/clang++ -c /home/nicholas/Projects/Beholder/src/bhMain2D.cpp -o /home/nicholas/Projects/Beholder/src/bhMain2D.cpp.o -target x86_64-pc-linux-gnu -I/include/c++/13 -I/include/x86_64-linux-gnu/c++/13 -I/include/c++/13/backward -I/usr/lib/llvm-18/lib/clang/18/include -I/usr/local/include -I/usr/include/x86_64-linux-gnu -I/usr/include -I. -I/home/nicholas/lib/SDL/include -I/home/nicholas/lib/imgui -I../../include  -gdwarf-2  -fstandalone-debug  -O0  -Wall"
@@ -47,21 +63,9 @@
 		"directory":	"/home/nicholas/Projects/Beholder/CodeLite/Beholder2D",
 		"command":	"/bin/clang++ -c /home/nicholas/Projects/Beholder/src/bhPlatform.cpp -o /home/nicholas/Projects/Beholder/src/bhPlatform.cpp.o -target x86_64-pc-linux-gnu -I/include/c++/13 -I/include/x86_64-linux-gnu/c++/13 -I/include/c++/13/backward -I/usr/lib/llvm-18/lib/clang/18/include -I/usr/local/include -I/usr/include/x86_64-linux-gnu -I/usr/include -I. -I/home/nicholas/lib/SDL/include -I/home/nicholas/lib/imgui -I../../include  -gdwarf-2  -fstandalone-debug  -O0  -Wall"
 	}, {
-		"file":	"/home/nicholas/Projects/Beholder/src/bhConfig.cpp",
-		"directory":	"/home/nicholas/Projects/Beholder/CodeLite/Beholder2D",
-		"command":	"/bin/clang++ -c /home/nicholas/Projects/Beholder/src/bhConfig.cpp -o /home/nicholas/Projects/Beholder/src/bhConfig.cpp.o -target x86_64-pc-linux-gnu -I/include/c++/13 -I/include/x86_64-linux-gnu/c++/13 -I/include/c++/13/backward -I/usr/lib/llvm-18/lib/clang/18/include -I/usr/local/include -I/usr/include/x86_64-linux-gnu -I/usr/include -I. -I/home/nicholas/lib/SDL/include -I/home/nicholas/lib/imgui -I../../include  -gdwarf-2  -fstandalone-debug  -O0  -Wall"
-	}, {
 		"file":	"/home/nicholas/lib/imgui/backends/imgui_impl_sdl3.cpp",
 		"directory":	"/home/nicholas/Projects/Beholder/CodeLite/Beholder2D",
 		"command":	"/bin/clang++ -c /home/nicholas/lib/imgui/backends/imgui_impl_sdl3.cpp -o /home/nicholas/lib/imgui/backends/imgui_impl_sdl3.cpp.o -target x86_64-pc-linux-gnu -I/include/c++/13 -I/include/x86_64-linux-gnu/c++/13 -I/include/c++/13/backward -I/usr/lib/llvm-18/lib/clang/18/include -I/usr/local/include -I/usr/include/x86_64-linux-gnu -I/usr/include -I. -I/home/nicholas/lib/SDL/include -I/home/nicholas/lib/imgui -I../../include  -gdwarf-2  -fstandalone-debug  -O0  -Wall"
-	}, {
-		"file":	"/home/nicholas/Projects/Beholder/src/bhUtil.cpp",
-		"directory":	"/home/nicholas/Projects/Beholder/CodeLite/Beholder2D",
-		"command":	"/bin/clang++ -c /home/nicholas/Projects/Beholder/src/bhUtil.cpp -o /home/nicholas/Projects/Beholder/src/bhUtil.cpp.o -target x86_64-pc-linux-gnu -I/include/c++/13 -I/include/x86_64-linux-gnu/c++/13 -I/include/c++/13/backward -I/usr/lib/llvm-18/lib/clang/18/include -I/usr/local/include -I/usr/include/x86_64-linux-gnu -I/usr/include -I. -I/home/nicholas/lib/SDL/include -I/home/nicholas/lib/imgui -I../../include  -gdwarf-2  -fstandalone-debug  -O0  -Wall"
-	}, {
-		"file":	"/home/nicholas/lib/imgui/imgui_tables.cpp",
-		"directory":	"/home/nicholas/Projects/Beholder/CodeLite/Beholder2D",
-		"command":	"/bin/clang++ -c /home/nicholas/lib/imgui/imgui_tables.cpp -o /home/nicholas/lib/imgui/imgui_tables.cpp.o -target x86_64-pc-linux-gnu -I/include/c++/13 -I/include/x86_64-linux-gnu/c++/13 -I/include/c++/13/backward -I/usr/lib/llvm-18/lib/clang/18/include -I/usr/local/include -I/usr/include/x86_64-linux-gnu -I/usr/include -I. -I/home/nicholas/lib/SDL/include -I/home/nicholas/lib/imgui -I../../include  -gdwarf-2  -fstandalone-debug  -O0  -Wall"
 	}, {
 		"file":	"/home/nicholas/lib/imgui/backends/imgui_impl_sdl3.cpp",
 		"directory":	"/home/nicholas/Projects/Beholder/CodeLite/Beholder3D",

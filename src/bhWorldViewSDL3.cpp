@@ -1,27 +1,44 @@
 //#include <SDL3/SDL_surface.h>
 #include <SDL3/SDL_render.h>
+#include "bhPlatform.hpp"
 #include "bhWorldViewSDL3.hpp"
 
 namespace bhWorldViewSDL3
 {
-  SDL_Surface* g_surface { nullptr };
+  SDL_Texture* viewTarget { nullptr };
+  SDL_Texture* tileSet { nullptr };
   
-  bool Init()
+  bool Init(SDL_Renderer* renderer)
   {
-    g_surface = SDL_CreateSurface(800, 600, SDL_PIXELFORMAT_RGBA8888);
-    Uint32 col = 0xFF0000FF;
-    SDL_FillSurfaceRect(g_surface, nullptr, col); //TODO: Error check?
-    return g_surface != nullptr;
+    viewTarget = SDL_CreateTexture(renderer, SDL_PIXELFORMAT_RGBA8888, SDL_TEXTUREACCESS_TARGET, 800, 600);
+    if (viewTarget)
+    {
+      SDL_SetRenderTarget(renderer, viewTarget);
+      SDL_SetRenderDrawColor(renderer, 255, 0, 0, SDL_ALPHA_OPAQUE);
+      SDL_RenderClear(renderer);
+      SDL_SetRenderTarget(renderer, nullptr);
+    }
+    
+    tileSet = SDL_LoadTexture(renderer, bhPlatform::CreateResourcePath(bhPlatform::ResourceType::IMAGE, "MapTileFree.png"));
+    
+    return viewTarget != nullptr;
   }
   
   void Destroy()
   {
-    SDL_DestroySurface(g_surface);
+    SDL_DestroyTexture(tileSet);
+    SDL_DestroyTexture(viewTarget);
   }
   
-  bool Draw(SDL_Window* wnd)
+  bool Draw(SDL_Renderer* renderer)
   {
-    SDL_Rect r = { 50,50,400,300 };
-    return SDL_BlitSurface(g_surface, &r, SDL_GetWindowSurface(wnd), nullptr);
+    SDL_FRect sr = { 0.0f, 0.0f, 400.0f, 300.0f };
+    SDL_FRect dr = { 50.0f, 50.0f, sr.w, sr.h };
+  
+    SDL_SetRenderTarget(renderer, viewTarget);
+    SDL_RenderTexture(renderer, tileSet, &sr, &dr);
+    SDL_SetRenderTarget(renderer, nullptr);
+    
+    return SDL_RenderTexture(renderer, viewTarget, &sr, &dr);
   }
 }

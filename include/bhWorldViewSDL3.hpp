@@ -5,9 +5,9 @@ struct SDL_Window;
 
 namespace bhWorldViewSDL3
 {
-  bool Init();
+  bool Init(SDL_Renderer* renderer);
   void Destroy();
-  bool Draw(SDL_Window* wnd);
+  bool Draw(SDL_Renderer* renderer);
 }
 
 #endif
