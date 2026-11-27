@@ -50,13 +50,14 @@ SDL_AppResult SDL_AppInit(void** appState, int argc, char* argv[])
       *appState = state;
 
       SDL_SetRenderVSync(renderer, 1);
+      SDL_SetDefaultTextureScaleMode(renderer, SDL_SCALEMODE_PIXELART);
 
       IMGUI_CHECKVERSION();
       ImGui::CreateContext();
       if (ImGui_ImplSDL3_InitForSDLRenderer(window, renderer) && ImGui_ImplSDLRenderer3_Init(renderer))
       {
         state->SetImguiReady(true);
-        state->SetImguiVisible(true);
+        //state->SetImguiVisible(true);
       }
       
       bhWorldViewSDL3::Init(renderer); //TODO: Error check
@@ -83,6 +84,21 @@ SDL_AppResult SDL_AppEvent(void *appState, SDL_Event *evt)
       return SDL_APP_SUCCESS;
       //break;
     }
+    case SDL_EVENT_KEY_DOWN:
+    {
+      switch (evt->key.key)
+      {
+        case SDLK_INSERT:
+        {
+          if (!evt->key.repeat)
+          {
+            state->SetImguiVisible(!state->IsImguiVisible());
+          }
+          break;
+        }
+      }
+      break;
+    }
   }
   return SDL_APP_CONTINUE;
 }
@@ -90,13 +106,13 @@ SDL_AppResult SDL_AppEvent(void *appState, SDL_Event *evt)
 SDL_AppResult SDL_AppIterate(void* appState)
 {
   bhApp2DState* state = static_cast<bhApp2DState*>(appState);
+
+  SDL_SetRenderDrawColor(state->renderer, 255, 0, 255, SDL_ALPHA_OPAQUE); //DEBUG
+  SDL_RenderClear(state->renderer); //TODO: Error check?
+  bhWorldViewSDL3::Draw(state->renderer);
   
   if (state->IsImguiVisible())
   {
-    SDL_SetRenderDrawColor(state->renderer, 255, 0, 255, SDL_ALPHA_OPAQUE); //DEBUG
-    SDL_RenderClear(state->renderer); //TODO: Error check?
-    bhWorldViewSDL3::Draw(state->renderer);
-    
     ImGui_ImplSDLRenderer3_NewFrame();
     ImGui_ImplSDL3_NewFrame();
     ImGui::NewFrame();
@@ -106,10 +122,9 @@ SDL_AppResult SDL_AppIterate(void* appState)
 
     ImGui::Render();
     ImGui_ImplSDLRenderer3_RenderDrawData(ImGui::GetDrawData(), state->renderer);
-
-    SDL_RenderPresent(state->renderer);
   }
   
+  SDL_RenderPresent(state->renderer);
   return SDL_APP_CONTINUE;
 }
 

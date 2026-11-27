@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CodeLite_Project Name="Beholder2D" Version="11000" InternalType="Console">
   <VirtualDirectory Name="include">
+    <File Name="../../include/bhControlsViewSDL3.hpp"/>
     <File Name="../../include/bhPlatform.hpp"/>
     <File Name="../../include/bhConfig.hpp"/>
     <File Name="../../include/bhWorldViewSDL3.hpp"/>
